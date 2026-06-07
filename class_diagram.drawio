@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="737" dy="443" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkg_presentation" parent="1" style="swimlane;html=1;" value="Presentation Layer (CLI / TUI)" vertex="1">
+          <mxGeometry height="260" width="260" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cli" parent="pkg_presentation" style="rounded=0;html=1;" value="CLIController" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tui" parent="pkg_presentation" style="rounded=0;html=1;" value="TUIScreen" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_application" parent="1" style="swimlane;html=1;" value="Application Layer (UseCase / DTO)" vertex="1">
+          <mxGeometry height="320" width="320" x="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="usecase" parent="pkg_application" style="rounded=0;html=1;" value="LogKnowledgeUseCase" vertex="1">
+          <mxGeometry height="90" width="260" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="factory" parent="pkg_application" style="rounded=0;html=1;" value="ParserFactory + NewParser(mode)" vertex="1">
+          <mxGeometry height="70" width="260" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_domain" parent="1" style="swimlane;html=1;" value="Domain Layer" vertex="1">
+          <mxGeometry height="320" width="420" x="700" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="task" parent="pkg_domain" style="rounded=0;html=1;" value="Task" vertex="1">
+          <mxGeometry height="60" width="110" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge" parent="pkg_domain" style="rounded=0;html=1;" value="Knowledge" vertex="1">
+          <mxGeometry height="60" width="110" x="150" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="pkg_domain" style="rounded=0;html=1;" value="LearningLog" vertex="1">
+          <mxGeometry height="60" width="120" x="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="strategy" parent="pkg_domain" style="rounded=0;dashed=1;html=1;" value="&amp;lt;Interface&amp;gt;&lt;br&gt;ParseStrategy" vertex="1">
+          <mxGeometry height="70" width="180" x="120" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" parent="pkg_domain" style="rounded=0;dashed=1;html=1;" value="&amp;lt;Interface&amp;gt;&lt;br&gt;TaskRepository" vertex="1">
+          <mxGeometry height="70" width="180" x="120" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_infra" parent="1" style="swimlane;html=1;" value="Infrastructure Layer" vertex="1">
+          <mxGeometry height="320" width="340" x="1160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" parent="pkg_infra" style="rounded=0;html=1;" value="SQLiteRepository" vertex="1">
+          <mxGeometry height="60" width="220" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pyclient" parent="pkg_infra" style="rounded=0;html=1;" value="PythonAIClient (FastAPI / Ollama)" vertex="1">
+          <mxGeometry height="70" width="220" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="cli" style="endArrow=open;html=1;" target="usecase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="tui" style="endArrow=open;html=1;" target="usecase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="usecase" style="endArrow=open;html=1;" target="strategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="usecase" style="endArrow=open;html=1;" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="sqlite" style="endArrow=block;html=1;" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="factory" style="endArrow=open;html=1;" target="strategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pyclient" style="endArrow=open;html=1;" target="strategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,8 @@
+services:
+  tui:
+    container_name: "tui"
+    image: golang:alpine3.22
+    tty: true
+    working_dir: "/var/www/html/app"
+    ports:
+      - 3001:3000
