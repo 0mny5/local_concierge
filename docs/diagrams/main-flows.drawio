@@ -1,0 +1,43 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-07-26T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="main-flows" name="主要フロー">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="AI Concierge 主要フロー（add / ask）" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=24;fontStyle=1;fontColor=#1F4E78;" vertex="1" parent="1"><mxGeometry x="220" y="25" width="720" height="40" as="geometry" /></mxCell>
+        <mxCell id="u" value="User" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="90" width="120" height="50" as="geometry" /></mxCell>
+        <mxCell id="t" value="presentation&#xa;tui" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="190" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="a" value="application&#xa;App" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="355" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="c" value="llm.Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="520" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="p" value="Python API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="685" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="d" value="Domain&#xa;TaskAnalysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="850" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="s" value="SQLite / Ollama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1015" y="90" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="add1" value="add 自然文" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;" vertex="1" parent="1"><mxGeometry x="40" y="210" width="120" height="50" as="geometry" /></mxCell>
+        <mxCell id="add2" value="runCommand&#xa;addInput" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;" vertex="1" parent="1"><mxGeometry x="190" y="210" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="add3" value="LogKnowledge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;" vertex="1" parent="1"><mxGeometry x="355" y="210" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="add4" value="POST /entries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;" vertex="1" parent="1"><mxGeometry x="520" y="210" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="add5" value="parse_input&#xa;validate/persist" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;" vertex="1" parent="1"><mxGeometry x="685" y="210" width="135" height="60" as="geometry" /></mxCell>
+        <mxCell id="add6" value="保存&#xa;tasks / knowledge&#xa;learning_logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;" vertex="1" parent="1"><mxGeometry x="1015" y="210" width="135" height="70" as="geometry" /></mxCell>
+        <mxCell id="ask1" value="ask 質問" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;" vertex="1" parent="1"><mxGeometry x="40" y="390" width="120" height="50" as="geometry" /></mxCell>
+        <mxCell id="ask2" value="runCommand&#xa;ask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;" vertex="1" parent="1"><mxGeometry x="190" y="390" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="ask3" value="Ask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;" vertex="1" parent="1"><mxGeometry x="355" y="390" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="ask4" value="POST /ask" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;" vertex="1" parent="1"><mxGeometry x="520" y="390" width="135" height="50" as="geometry" /></mxCell>
+        <mxCell id="ask5" value="detect scope&#xa;build context" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;" vertex="1" parent="1"><mxGeometry x="685" y="390" width="135" height="60" as="geometry" /></mxCell>
+        <mxCell id="ask6" value="analyze_tasks&#xa;priority/date meaning" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1"><mxGeometry x="850" y="390" width="135" height="70" as="geometry" /></mxCell>
+        <mxCell id="ask7" value="DB取得 / LLM回答" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;" vertex="1" parent="1"><mxGeometry x="1015" y="390" width="135" height="60" as="geometry" /></mxCell>
+        <mxCell id="note" value="ask は TaskAnalysis によって期日感・完了予定・優先度を計算してから LLM に渡す。LLM は DB context の自然文回答に集中する。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#E4C580;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="170" y="600" width="820" height="60" as="geometry" /></mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="add1" target="add2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="add2" target="add3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="add3" target="add4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="add4" target="add5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="add5" target="add6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask1" target="ask2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask2" target="ask3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask3" target="ask4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask4" target="ask5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask5" target="ask6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="ask6" target="ask7"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

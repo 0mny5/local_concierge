@@ -1,8 +1,31 @@
 services:
-  tui:
-    container_name: "tui"
-    image: golang:alpine3.22
-    tty: true
-    working_dir: "/var/www/html/app"
+  ai:
+    build:
+      context: ./python-ai
+    container_name: aicon-ai
+    environment:
+      AICON_DB_PATH: /data/aicon.db
     ports:
-      - 3001:3000
+      - "8000:8000"
+    volumes:
+      - aicon-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  tui:
+    build:
+      context: .
+    container_name: aicon-tui
+    environment:
+      AICON_API_URL: http://ai:8000
+    depends_on:
+      ai:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+
+volumes:
+  aicon-data:

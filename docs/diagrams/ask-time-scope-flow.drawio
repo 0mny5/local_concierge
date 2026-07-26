@@ -1,0 +1,24 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-07-26T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="ask-time-scope-flow" name="ask期間判定フロー">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ask 期間判定フロー" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=24;fontStyle=1;fontColor=#1F4E78;" vertex="1" parent="1"><mxGeometry x="250" y="20" width="650" height="40" as="geometry" /></mxCell>
+        <mxCell id="q" value="User question&#xa;ask 来週金曜までのタスクは？" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="380" y="80" width="410" height="70" as="geometry" /></mxCell>
+        <mxCell id="overdue" value="1. 期限切れ問い合わせか？&#xa;例: 期限過ぎたタスクある？&#xa;→ overdue 専用抽出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="380" y="190" width="410" height="80" as="geometry" /></mxCell>
+        <mxCell id="weekday-until" value="2. 曜日指定 + まで&#xa;例: 来週金曜までのタスク&#xa;mode=until / start=today / end=指定曜日" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="380" y="310" width="410" height="85" as="geometry" /></mxCell>
+        <mxCell id="weekday-exact" value="3. 曜日指定 + の&#xa;例: 来週金曜の予定&#xa;mode=exact_date / start=end=指定曜日" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="380" y="435" width="410" height="85" as="geometry" /></mxCell>
+        <mxCell id="relative" value="4. 相対日指定&#xa;例: 明日まで / 明日のタスク&#xa;『まで』なら until、『の』なら exact_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="380" y="560" width="410" height="85" as="geometry" /></mxCell>
+        <mxCell id="week" value="5. 週指定 / 期間指定なし&#xa;来週の予定 → exact_range&#xa;優先度高いもの → unspecified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="380" y="685" width="410" height="85" as="geometry" /></mxCell>
+        <mxCell id="ctx" value="Context pipeline&#xa;DB取得 → TaskAnalysis → 可視性フィルタ → 期間フィルタ → LLM context" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="150" y="780" width="870" height="55" as="geometry" /></mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="q" target="overdue"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="overdue" target="weekday-until"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="weekday-until" target="weekday-exact"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="weekday-exact" target="relative"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="relative" target="week"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="week" target="ctx"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

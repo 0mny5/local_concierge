@@ -1,0 +1,23 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-07-26T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="layered-architecture" name="レイヤード活用">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="AI Concierge レイヤードアーキテクチャ" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1F4E78;" vertex="1" parent="1"><mxGeometry x="240" y="30" width="650" height="40" as="geometry" /></mxCell>
+        <mxCell id="user" value="User&#xa;コマンド入力 / TUI操作" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#999999;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="90" width="380" height="70" as="geometry" /></mxCell>
+        <mxCell id="presentation" value="presentation / tui&#xa;Bubble Tea UI&#xa;コマンド解析&#xa;入出力表示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="210" width="380" height="90" as="geometry" /></mxCell>
+        <mxCell id="application" value="application / usecase&#xa;App&#xa;AIClient interface&#xa;ユースケース境界" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="350" width="380" height="90" as="geometry" /></mxCell>
+        <mxCell id="llm" value="infrastructure / llm&#xa;HTTP Client&#xa;FastAPI 呼び出し" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="230" y="510" width="300" height="90" as="geometry" /></mxCell>
+        <mxCell id="python" value="Python AI Engine&#xa;FastAPI&#xa;SQLite&#xa;Ollama&#xa;domain.task_analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="630" y="510" width="300" height="110" as="geometry" /></mxCell>
+        <mxCell id="domain" value="Domain&#xa;TaskAnalysis&#xa;期日感・優先度・ask対象判定" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="630" y="660" width="300" height="80" as="geometry" /></mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="user" target="presentation"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="presentation" target="application"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" value="interface 実装" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="application" target="llm"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a4" value="HTTP JSON" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="llm" target="python"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a5" value="ask 前処理" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="python" target="domain"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="note" value="依存方向は上から下。presentation は HTTP・SQLite・Ollama を直接知らない。application は AIClient interface のみを知るため、UI改善・AI engine差し替え・ドメイン判断拡張を分離しやすい。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#E4C580;fontSize=13;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="160" y="760" width="850" height="50" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

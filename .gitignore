@@ -1,0 +1,75 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+logs/
+*.pid
+
+# Local recordings / captured media
+*.mp4
+*.mov
+*.webm
+
+# Go build/test outputs
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Python caches / virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# PyInstaller
+python-ai/build/
+python-ai/dist/
+python-ai/*.spec
+
+# Distribution artifacts
+/dist/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local app data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Project temporary files
+.tmp/
+work/
+
+# Generated embedded sidecar binary
+internal/infrastructure/runtime/assets/aicon-ai.exe
+
